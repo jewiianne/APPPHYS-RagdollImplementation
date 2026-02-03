@@ -4,15 +4,17 @@ using UnityEngine;
 
 public class RagdollManager : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    public Animator animator;
+    private bool isIdle = true;
 
-    // Update is called once per frame
     void Update()
     {
-        
+        // Toggle idle animation
+        if (Input.GetMouseButtonDown(0))
+        {
+            isIdle = !isIdle;
+            animator.SetBool("IsIdle", isIdle);
+        }
     }
 }
+
